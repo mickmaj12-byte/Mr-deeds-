@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr Deeds AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ min-height:100vh;padding:22px;
+}
+.app{max-width:650px;margin:auto}
+header{display:flex;align-items:center;gap:13px}
+.logo{
+ background:#2563eb;border-radius:15px;
+ width:48px;height:48px;display:grid;
+ place-items:center;font-size:25px;
+}
+h1{font-size:23px;margin:0}
+.sub{color:#8492a9;font-size:12px;margin-top:4px}
+.status{margin-left:auto;color:#45d49b;font-size:12px}
+.welcome{margin-top:65px}
+.welcome h2{font-size:34px;margin-bottom:8px}
+.welcome p{color:#91a0b7;line-height:1.5}
+.panel{
+ margin-top:30px;background:#111b2b;
+ border:1px solid #25334a;border-radius:18px;
+ padding:17px;min-height:260px;
+}
+#messages{display:flex;flex-direction:column;gap:14px}
+.message{padding:13px;border-radius:13px;line-height:1.5}
+.user{background:#1d4ed8;align-self:flex-end;max-width:90%}
+.ai{background:#1e293b;align-self:flex-start;max-width:90%}
+.composer{
+ display:flex;gap:9px;margin-top:15px;
+ background:#111b2b;border:1px solid #334155;
+ padding:9px;border-radius:15px;
+}
+input{
+ flex:1;min-width:0;background:transparent;
+ color:white;border:0;outline:none;font-size:15px;
+}
+button{
+ border:0;border-radius:11px;padding:12px;
+ background:#2563eb;color:white;font-weight:bold;
+ cursor:pointer;
+}
+.mic{background:#263449}
+.note{font-size:11px;color:#718096;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">M</div>
+ <div>
+  <h1>Mr Deeds</h1>
+  <div class="sub">YOUR PERSONAL AI ASSISTANT</div>
+ </div>
+ <div class="status">● READY</div>
+</header>
+
+<section class="welcome">
+ <h2>What can I do<br>for you today?</h2>
+ <p>Your AI assistant. One command away.</p>
+</section>
+
+<div class="panel">
+ <div id="messages">
+  <div class="message ai">
+   Hello! I'm Mr Deeds. Your assistant is ready for its AI connection.
+  </div>
+ </div>
+</div>
+
+<div class="composer">
+ <input id="prompt" placeholder="Tell Mr Deeds what to do...">
+ <button class="mic" onclick="voice()">🎙️</button>
+ <button onclick="send()">➤</button>
+</div>
+<div class="note">Mr Deeds AI · Version 1.0 · AI connection coming next</div>
+</div>
+
+<script>
+function send(){
+ const input=document.getElementById('prompt');
+ const value=input.value.trim();
+ if(!value)return;
+ add(value,'user');
+ input.value='';
+ add("Your command has been received. My AI brain will be connected in the next development step.",'ai');
+}
+function add(text,type){
+ const box=document.createElement('div');
+ box.className='message '+type;
+ box.textContent=text;
+ document.getElementById('messages').appendChild(box);
+}
+function voice(){
+ if(!('webkitSpeechRecognition' in window)){
+  alert('Voice recognition is not supported in this browser yet.');
+  return;
+ }
+ const recognition=new webkitSpeechRecognition();
+ recognition.lang='en-US';
+ recognition.onresult=e=>{
+  document.getElementById('prompt').value=e.results[0][0].transcript;
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
